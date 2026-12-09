@@ -60,3 +60,5 @@ Commits em português, no imperativo: `Adiciona endpoint de login`.
 ## Banco de dados
 
 Mudança de schema **só** por nova migration (nunca editar uma já aplicada) e avisada no PR.
+
+Usuário administrador de desenvolvimento: veja `V2__carga_administrador.sql`.
