@@ -1,0 +1,26 @@
+# Valores vêm de variáveis de ambiente (.env no Docker); o que está após ":" é o padrão para rodar fora do Docker.
+spring:
+  application:
+    name: alunoweg-back
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:alunoweg}?allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:alunoweg}
+    password: ${DB_PASSWORD:alunoweg}
+  jpa:
+    # O Hibernate cria e atualiza as tabelas a partir das entidades. "update" só adiciona: não apaga nem renomeia colunas.
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

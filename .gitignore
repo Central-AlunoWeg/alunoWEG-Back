@@ -1,3 +1,7 @@
+### Build e segredos ###
+target/
+.env
+
 ### IntelliJ IDEA ###
 out/
 !**/src/main/**/out/
