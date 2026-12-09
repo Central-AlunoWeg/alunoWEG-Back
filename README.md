@@ -1,9 +1,6 @@
 # alunoWEG-Back
 
-API REST da Central AlunoWEG: Java 21, Spring Boot 4, Spring Data JPA (Hibernate), MySQL 8.4 e Docker.
-
-Persistência via JPA: entidades em `model/`, repositórios `JpaRepository` em `repository/`.
-As tabelas são criadas pelo Hibernate a partir das entidades (`ddl-auto: update`).
+API REST da Central AlunoWEG: Java 21, Spring Boot 4, MySQL 8.4, Flyway e Docker.
 
 ## Rodar com Docker
 
@@ -36,6 +33,8 @@ src/main/java/br/senai/alunoweg/
 ├── model/        entidades JPA
 ├── dto/          objetos de entrada e saída da API
 └── exception/    padrão único de erro e handler global
+src/main/resources/
+└── db/migration/ migrations Flyway: V1__descricao.sql, V2__...
 ```
 
 As pastas são criadas conforme a primeira classe de cada camada chega.
@@ -60,7 +59,4 @@ Commits em português, no imperativo: `Adiciona endpoint de login`.
 
 ## Banco de dados
 
-O schema nasce das entidades JPA. Mudou uma entidade (tabela, coluna, relacionamento)? Avise no PR.
-
-`update` só **adiciona** tabelas e colunas. Renomeou ou removeu um campo? A coluna antiga continua no banco:
-rode `docker compose down -v` para recriar o banco do zero (apaga os dados locais).
+Mudança de schema **só** por nova migration (nunca editar uma já aplicada) e avisada no PR.

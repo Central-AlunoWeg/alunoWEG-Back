@@ -14,5 +14,5 @@ Closes #
 
 - [ ] Build e testes passam (`mvn verify`)
 - [ ] `docker compose up` sobe sem erro
-- [ ] Alterou alguma entidade JPA (tabela/coluna)? Descreva aqui
+- [ ] Mudança de schema? Só por **nova** migration, citada aqui
 - [ ] Novas variáveis de ambiente adicionadas ao `.env.example`

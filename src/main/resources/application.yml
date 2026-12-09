@@ -7,9 +7,9 @@ spring:
     username: ${DB_USER:alunoweg}
     password: ${DB_PASSWORD:alunoweg}
   jpa:
-    # O Hibernate cria e atualiza as tabelas a partir das entidades. "update" só adiciona: não apaga nem renomeia colunas.
+    # O schema é criado só pelas migrations do Flyway (TEC02); o Hibernate apenas confere se as entidades batem.
     hibernate:
-      ddl-auto: ${DDL_AUTO:update}
+      ddl-auto: validate
     open-in-view: false
 
 app:
