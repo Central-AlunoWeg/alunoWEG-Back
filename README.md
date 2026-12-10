@@ -11,16 +11,17 @@ cp .env.example .env
 docker compose up --build
 ```
 
-- API: http://localhost:8081
-- Saúde: http://localhost:8081/actuator/health
+- Frontend: http://localhost:3001
+- API no Docker: http://localhost:6767
+- Saúde: http://localhost:6767/actuator/health
 - MySQL: localhost:3307 (usuário e senha do `.env`)
 
 Parar: `docker compose down`. Apagar também o banco: `docker compose down -v`.
 
 ## Rodar fora do Docker (IntelliJ)
 
-Suba só o banco com `docker compose up db` e rode `AlunoWegApplication`.
-As variáveis têm padrão para `localhost` em `application.yml`; defina `JWT_SECRET` na configuração de execução.
+Suba o banco com `docker compose up -d db` e rode `AlunoWegApplication`.
+O Spring carrega as variáveis do `.env` automaticamente quando iniciado pela IDE.
 
 ## Estrutura de pastas
 

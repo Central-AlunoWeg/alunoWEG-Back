@@ -3,6 +3,10 @@ server:
 
 # Valores vêm de variáveis de ambiente (.env no Docker); o que está após ":" é o padrão para rodar fora do Docker.
 spring:
+  # Quando iniciado pela IDE, carrega o mesmo .env usado pelo Docker Compose.
+  # Dentro do container, o arquivo não existe; as variáveis vêm do docker-compose.yml.
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: alunoweg-back
   datasource:
