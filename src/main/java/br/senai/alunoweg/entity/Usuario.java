@@ -1,52 +1,71 @@
 package br.senai.alunoweg.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
+import br.senai.alunoweg.enums.Perfil;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Table;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.CreationTimestamp;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
-@AllArgsConstructor
-@NoArgsConstructor
+@Entity
+@Table(name = "usuarios")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "perfil", discriminatorType = DiscriminatorType.STRING, length = 20)
 @Getter
 @Setter
+@NoArgsConstructor
 @SuperBuilder
-@Entity
-@Table(name = "usuario")
-@Inheritance(strategy = InheritanceType.JOINED)
-public class Usuario {
+public abstract class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_usuario")
     private Long id;
 
-    @Column(name = "nome", nullable = false, length = 120)
+    @Column(nullable = false, length = 120)
     private String nome;
 
-    @Column(name = "numero_cadastro", nullable = false, length = 20)
-    private Integer numeroCadastro;
+    @Column(name = "numero_cadastro", nullable = false, unique = true, length = 20)
+    private String numeroCadastro;
 
-    @Column(name = "cpf", nullable = false,length = 11)
-    private Integer cpf;
+    @Column(nullable = false, unique = true, length = 11)
+    private String cpf;
 
-    @Column(name = "email", nullable = false, length = 160)
+    @Column(nullable = false, unique = true, length = 160)
     private String email;
 
-    @Column(name = "senha_hash", length = 100, nullable = false)
-    private String senha;
+    @Column(name = "senha_hash", nullable = false, length = 100)
+    private String senhaHash;
 
-    @Column(name = "ativo", nullable = false)
-    private Boolean ativo;
-
-    @Column(name = "perfil")
-
-    @Column(name = "criado_em", nullable = false);
-    private LocalDate criadoEm;
-
-    @Column(name = "data_nascimento", nullable = false)
+    @Column(name = "data_nascimento")
     private LocalDate dataNascimento;
 
-    @OneToMany(mappedBy = "usuario")
-    private List<Notificacao> notificacoes;
+    // Coluna discriminadora: somente leitura, quem grava é o Hibernate
+    // a partir do @DiscriminatorValue de cada subclasse.
+    @Enumerated(EnumType.STRING)
+    @Column(name = "perfil", insertable = false, updatable = false)
+    private Perfil perfil;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private Boolean ativo = true;
+
+    @CreationTimestamp
+    @Column(name = "criado_em", nullable = false, updatable = false)
+    private LocalDateTime criadoEm;
 }

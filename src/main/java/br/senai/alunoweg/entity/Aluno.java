@@ -1,27 +1,35 @@
 package br.senai.alunoweg.entity;
 
 
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-import java.util.List;
 
-@AllArgsConstructor
-@NoArgsConstructor
+@Entity
+@DiscriminatorValue("ALUNO")
 @Getter
 @Setter
+@NoArgsConstructor
 @SuperBuilder
-@Entity
-@Table(name = "aluno")
 public class Aluno extends Usuario {
 
-    @Column(name = "matricula")
+
+    // Colunas "matricula" e "turma_id" da tabela usuarios, preenchidas só para ALUNO.
+    // O CHECK ck_usuarios_aluno da V1 exige as duas quando o perfil é ALUNO.
+    @Column(unique = true, length = 20)
     private String matricula;
 
-    @ManyToOne
-    @JoinColumn(name = "id_turma")
-    private Turma turma;
 
-    @OneToMany(mappedBy = "aluno")
-    private List<Solicitacao> solicitacoes;
+    // Turma 1 tem 0..* alunos.
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "turma_id")
+    private Turma turma;
 }

@@ -1,19 +1,17 @@
 package br.senai.alunoweg.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
-import org.springframework.web.service.annotation.GetExchange;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-import java.util.List;
-
-@NoArgsConstructor
+@Entity
+@DiscriminatorValue("ATENDENTE")
 @Getter
 @Setter
+@NoArgsConstructor
 @SuperBuilder
-@Entity
-@Table(name = "atendente")
-public class Atendente extends Usuario{
-
-    @OneToMany(mappedBy = "atendente")
-    private List<Solicitacao> solicitacoes;
+public class Atendente extends Usuario {
 }

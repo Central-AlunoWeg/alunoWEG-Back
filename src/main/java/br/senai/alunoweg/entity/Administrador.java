@@ -1,19 +1,17 @@
 package br.senai.alunoweg.entity;
 
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-@NoArgsConstructor
+@Entity
+@DiscriminatorValue("ADMIN")
 @Getter
 @Setter
+@NoArgsConstructor
 @SuperBuilder
-@Entity
-@Table(name = "administrador")
-@PrimaryKeyJoinColumn(
-        name = "id_usuario",
-        referencedColumnName = "id_usuario"
-)
 public class Administrador extends Usuario {
-
 }
