@@ -1,6 +1,7 @@
 -- Schema base da Central AlunoWEG (TEC02), alinhado aos diagramas conceitual, de classes e de casos de uso.
 -- Regra do time: nunca editar este arquivo depois de aplicado; mudanças vão em uma nova migration.
 
+
 -- Aluno, Atendente e Administrador são especializações de Usuário (diagrama "é um"):
 -- ficam na mesma tabela, diferenciados pela coluna perfil.
 CREATE TABLE usuarios (
@@ -27,6 +28,7 @@ CREATE TABLE usuarios (
                           CONSTRAINT ck_usuarios_aluno CHECK (perfil <> 'ALUNO' OR (matricula IS NOT NULL AND turma_id IS NOT NULL))
 );
 
+
 -- Administrador 1 gerencia 0..* turmas; Turma 1 tem 0..* alunos.
 CREATE TABLE turmas (
                         id                BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -40,9 +42,11 @@ CREATE TABLE turmas (
                         CONSTRAINT ck_turmas_quantidade_alunos CHECK (quantidade_alunos >= 0)
 );
 
+
 -- Criada depois de turmas, que por sua vez depende de usuarios.
 ALTER TABLE usuarios
     ADD CONSTRAINT fk_usuarios_turma FOREIGN KEY (turma_id) REFERENCES turmas (id);
+
 
 -- Administrador 1 configura 0..* tipos de solicitação.
 CREATE TABLE tipos_solicitacao (
@@ -57,6 +61,7 @@ CREATE TABLE tipos_solicitacao (
                                    CONSTRAINT fk_tipos_solicitacao_administrador FOREIGN KEY (administrador_id) REFERENCES usuarios (id),
                                    CONSTRAINT ck_tipos_solicitacao_exige_declaracao CHECK (exige_declaracao IN ('NAO', 'OPCIONAL', 'SIM'))
 );
+
 
 CREATE TABLE solicitacoes (
                               id                   BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -83,11 +88,13 @@ CREATE TABLE solicitacoes (
                                                                        ('ENVIADA', 'EM_ANALISE', 'PENDENTE_COMPLEMENTACAO', 'APROVADA', 'RECUSADA', 'CANCELADA'))
 );
 
+
 -- Índices das colunas de filtro do painel de atendimento (tipo, data, status).
 -- O filtro por turma usa o índice da FK usuarios.turma_id.
 CREATE INDEX ix_solicitacoes_tipo ON solicitacoes (tipo_solicitacao_id);
 CREATE INDEX ix_solicitacoes_criado_em ON solicitacoes (criado_em);
 CREATE INDEX ix_solicitacoes_status ON solicitacoes (status);
+
 
 CREATE TABLE anexos (
                         id              BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -105,6 +112,7 @@ CREATE TABLE anexos (
                         CONSTRAINT ck_anexos_tamanho CHECK (tamanho_bytes BETWEEN 1 AND 5242880)
 );
 
+
 -- Histórico imutável (RNF010): a aplicação só insere, nunca atualiza ou apaga.
 CREATE TABLE historico_status (
                                   id              BIGINT      NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -118,6 +126,7 @@ CREATE TABLE historico_status (
                                   CONSTRAINT fk_historico_alterado_por FOREIGN KEY (alterado_por) REFERENCES usuarios (id)
 );
 
+
 CREATE TABLE notificacoes (
                               id             BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
                               usuario_id     BIGINT       NOT NULL,
@@ -129,8 +138,10 @@ CREATE TABLE notificacoes (
                               CONSTRAINT fk_notificacoes_solicitacao FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes (id)
 );
 
+
 -- O sino consulta "não lidas do usuário" a cada polling (RF007).
 CREATE INDEX ix_notificacoes_usuario_lida ON notificacoes (usuario_id, lida);
+
 
 -- Administrador 1 gerencia 0..* FAQs; categorias fixas do enum CategoriaFAQ.
 CREATE TABLE faq (
@@ -147,5 +158,6 @@ CREATE TABLE faq (
                                                         ('PONTO_E_AUSENCIA', 'AMBULATORIO_E_ATESTADO', 'CRACHA_E_JALECO', 'EPI',
                                                          'VALE_TRANSPORTE', 'WEG_PLUS', 'EVENTOS_E_RH', 'CADASTRO_E_DOCUMENTOS'))
 );
+
 
 CREATE INDEX ix_faq_categoria ON faq (categoria);
