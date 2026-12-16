@@ -31,14 +31,16 @@ src/main/java/br/senai/alunoweg/
 ├── controller/   endpoints REST em /api/v1/...
 ├── service/      regras de negócio
 ├── repository/   acesso ao banco (Spring Data JPA)
-├── model/        entidades JPA
+├── entity/       entidades JPA
 ├── dto/          objetos de entrada e saída da API
-└── exception/    padrão único de erro e handler global
+├── mapper/       conversão entre entidades e DTOs
+├── exception/    padrão único de erro e handler global
+└── enums/        valores enumerados do domínio
 src/main/resources/
 └── db/migration/ migrations Flyway: V1__descricao.sql, V2__...
 ```
 
-As pastas são criadas conforme a primeira classe de cada camada chega.
+Essa é a estrutura adotada pelo projeto; novas camadas devem seguir essa organização.
 
 ## Padrão de erro da API
 
