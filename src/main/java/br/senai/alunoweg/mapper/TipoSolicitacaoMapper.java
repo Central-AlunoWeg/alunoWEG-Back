@@ -1,20 +1,12 @@
-
 package br.senai.alunoweg.mapper;
 
 import br.senai.alunoweg.dto.response.TipoSolicitacaoResponseDTO;
 import br.senai.alunoweg.entity.TipoSolicitacao;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
 
-@Component
-public class TipoSolicitacaoMapper {
+// Todos os campos do DTO têm o mesmo nome na entidade: nenhum @Mapping é necessário.
+@Mapper(componentModel = "spring")
+public interface TipoSolicitacaoMapper {
 
-    public TipoSolicitacaoResponseDTO toDTO(TipoSolicitacao tipo) {
-        return new TipoSolicitacaoResponseDTO(
-                tipo.getId(),
-                tipo.getNome(),
-                tipo.getExigeDeclaracao(),
-                tipo.getExigeHorario(),
-                tipo.getMotivoObrigatorio()
-        );
-    }
+    TipoSolicitacaoResponseDTO toDTO(TipoSolicitacao tipo);
 }

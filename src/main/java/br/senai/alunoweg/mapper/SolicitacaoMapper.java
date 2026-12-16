@@ -1,25 +1,19 @@
-
 package br.senai.alunoweg.mapper;
 
 import br.senai.alunoweg.dto.response.SolicitacaoResponseDTO;
 import br.senai.alunoweg.entity.Solicitacao;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class SolicitacaoMapper {
+// A implementação (SolicitacaoMapperImpl) é gerada pelo MapStruct na compilação
+// e registrada como bean do Spring por causa do componentModel = "spring".
+@Mapper(componentModel = "spring")
+public interface SolicitacaoMapper {
 
-    public SolicitacaoResponseDTO toDTO(Solicitacao solicitacao) {
-        return new SolicitacaoResponseDTO(
-                solicitacao.getId(),
-                solicitacao.getProtocolo(),
-                solicitacao.getAluno().getNome(),
-                solicitacao.getAluno().getNumeroCadastro(),
-                solicitacao.getTipoSolicitacao().getNome(),
-                solicitacao.getDescricao(),
-                solicitacao.getDataOcorrido(),
-                solicitacao.getHorario(),
-                solicitacao.getStatus(),
-                solicitacao.getCriadoEm()
-        );
-    }
+    // Campos com o mesmo nome (id, protocolo, descricao, dataOcorrido, horario,
+    // status, criadoEm) são mapeados automaticamente; só os aninhados são declarados.
+    @Mapping(target = "nomeAluno", source = "aluno.nome")
+    @Mapping(target = "numeroCadastro", source = "aluno.numeroCadastro")
+    @Mapping(target = "tipoSolicitacao", source = "tipoSolicitacao.nome")
+    SolicitacaoResponseDTO toDTO(Solicitacao solicitacao);
 }

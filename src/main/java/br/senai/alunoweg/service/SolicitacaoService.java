@@ -3,12 +3,10 @@ package br.senai.alunoweg.service;
 import br.senai.alunoweg.dto.request.SolicitacaoRequestDTO;
 import br.senai.alunoweg.dto.response.SolicitacaoResponseDTO;
 import br.senai.alunoweg.entity.Aluno;
-import br.senai.alunoweg.entity.HistoricoStatus;
 import br.senai.alunoweg.entity.Solicitacao;
 import br.senai.alunoweg.entity.TipoSolicitacao;
 import br.senai.alunoweg.enums.StatusSolicitacao;
 import br.senai.alunoweg.mapper.SolicitacaoMapper;
-import br.senai.alunoweg.repository.HistoricoStatusRepository;
 import br.senai.alunoweg.repository.SolicitacaoRepository;
 import br.senai.alunoweg.repository.TipoSolicitacaoRepository;
 import org.springframework.data.domain.Page;
@@ -27,20 +25,20 @@ public class SolicitacaoService {
 
     private final SolicitacaoRepository solicitacaoRepository;
     private final TipoSolicitacaoRepository tipoSolicitacaoRepository;
-    private final HistoricoStatusRepository historicoStatusRepository;
+    private final TransicaoStatusService transicaoStatusService;
     private final AlunoLogadoService alunoLogadoService;
     private final ProtocoloService protocoloService;
     private final SolicitacaoMapper solicitacaoMapper;
 
     public SolicitacaoService(SolicitacaoRepository solicitacaoRepository,
                               TipoSolicitacaoRepository tipoSolicitacaoRepository,
-                              HistoricoStatusRepository historicoStatusRepository,
+                              TransicaoStatusService transicaoStatusService,
                               AlunoLogadoService alunoLogadoService,
                               ProtocoloService protocoloService,
                               SolicitacaoMapper solicitacaoMapper) {
         this.solicitacaoRepository = solicitacaoRepository;
         this.tipoSolicitacaoRepository = tipoSolicitacaoRepository;
-        this.historicoStatusRepository = historicoStatusRepository;
+        this.transicaoStatusService = transicaoStatusService;
         this.alunoLogadoService = alunoLogadoService;
         this.protocoloService = protocoloService;
         this.solicitacaoMapper = solicitacaoMapper;
@@ -67,13 +65,7 @@ public class SolicitacaoService {
 
         solicitacao = solicitacaoRepository.save(solicitacao);
 
-        HistoricoStatus historico = new HistoricoStatus();
-        historico.setSolicitacao(solicitacao);
-        historico.setStatusAnterior(null);
-        historico.setStatusNovo(StatusSolicitacao.ENVIADA);
-        historico.setJustificativa(null);
-        historico.setAlteradoPor(aluno);
-        historicoStatusRepository.save(historico);
+        transicaoStatusService.registrarCriacao(solicitacao, aluno);
 
         return solicitacaoMapper.toDTO(solicitacao);
     }
