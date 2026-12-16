@@ -30,4 +30,12 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     Page<Usuario> buscar(@Param("busca") String busca,
                          @Param("perfil") Perfil perfil,
                          Pageable pageable);
+
+
+    boolean existsByEmailAndIdNot(String email, Long id);
+
+    boolean existsByCpfAndIdNot(String cpf, Long id);
+
+    boolean existsByNumeroCadastroAndIdNot(String numeroCadastro, Long id);
+
 }

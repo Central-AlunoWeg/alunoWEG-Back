@@ -12,8 +12,8 @@ docker compose up --build
 ```
 
 - Frontend: http://localhost:3001
-- API no Docker: http://localhost:6767
-- Saúde: http://localhost:6767/actuator/health
+- API no Docker: http://localhost:6768
+- Saúde: http://localhost:6768/actuator/health
 - MySQL: localhost:3307 (usuário e senha do `.env`)
 
 Parar: `docker compose down`. Apagar também o banco: `docker compose down -v`.

@@ -41,7 +41,7 @@ services:
       context: ../alunoWEG-Front
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: "http://localhost:${BACKEND_PORT:-6768}"
+        NEXT_PUBLIC_API_URL: "http://localhost:${BACKEND_PORT:-6767}"
     ports:
       - "3001:3000"
     depends_on:

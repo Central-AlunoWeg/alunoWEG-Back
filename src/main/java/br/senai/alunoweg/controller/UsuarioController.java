@@ -16,6 +16,7 @@ import org.springframework.data.web.PagedModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import br.senai.alunoweg.dto.UsuarioAtualizacaoRequest;
 
 import io.swagger.v3.oas.annotations.headers.Header;
 
@@ -74,4 +75,59 @@ public class UsuarioController {
     public UsuarioResponse buscarPorId(@PathVariable Long id) {
         return usuarioService.buscarPorId(id);
     }
+
+
+    @Operation(summary = "Edita um usuário")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Usuário atualizado com sucesso"),
+            @ApiResponse(responseCode = "400",
+                    description = "Dados inválidos"),
+            @ApiResponse(responseCode = "404",
+                    description = "Usuário não encontrado"),
+            @ApiResponse(responseCode = "409",
+                    description = "Conflito de dados")
+    })
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioResponse> editar(
+            @PathVariable Long id,
+            @RequestBody @Valid UsuarioAtualizacaoRequest request) {
+
+        return ResponseEntity.ok(usuarioService.editar(id, request));
+    }
+
+
+    @Operation(summary = "Inativa um usuário")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Usuário inativado com sucesso"),
+            @ApiResponse(responseCode = "404",
+                    description = "Usuário não encontrado"),
+            @ApiResponse(responseCode = "409",
+                    description = "Usuário já está inativo")
+    })
+    @PatchMapping("/{id}/inativar")
+    public ResponseEntity<UsuarioResponse> inativar(@PathVariable Long id) {
+
+        return ResponseEntity.ok(usuarioService.inativar(id));
+    }
+
+
+    @Operation(summary = "Ativa um usuário")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200",
+                    description = "Usuário ativado com sucesso"),
+            @ApiResponse(responseCode = "404",
+                    description = "Usuário não encontrado"),
+            @ApiResponse(responseCode = "409",
+                    description = "Usuário já está ativo")
+    })
+    @PatchMapping("/{id}/ativar")
+    public ResponseEntity<UsuarioResponse> ativar(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(usuarioService.ativar(id));
+    }
+
+
 }
