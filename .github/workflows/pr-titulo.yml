@@ -1,0 +1,29 @@
+name: Título do PR
+
+# Com squash merge, o título do PR vira a mensagem do commit na develop/main.
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  titulo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar Conventional Commits
+        # O título vem por variável de ambiente, nunca direto no script, para não permitir injeção de comando.
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          padrao='^(feat|fix|chore|docs|refactor|test)(\([a-z0-9-]+\))?: .+'
+          if [[ "$TITULO" =~ $padrao ]]; then
+            echo "Título OK: $TITULO"
+          else
+            echo "::error::Título fora do padrão: \"$TITULO\""
+            echo "Use: tipo: descrição  (ex.: feat: adiciona login, fix(auth): corrige expiração do token)"
+            echo "Tipos aceitos: feat, fix, chore, docs, refactor, test"
+            exit 1
+          fi

@@ -58,7 +58,10 @@ Regras de negócio lançam `ResponseStatusException` (ex.: `409` em transição 
 - `feature/<nº-issue>-descricao-curta`: ex. `feature/3-login`
 - `fix/<nº-issue>-descricao-curta`: correção de bug
 
-Commits em português, no imperativo: `Adiciona endpoint de login`.
+PRs para `develop` e `main` precisam de título no padrão Conventional Commits, em português:
+`tipo: descrição` ou `tipo(escopo): descrição`. Tipos: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`.
+Ex.: `feat: adiciona endpoint de login`, `chore(docker): configura nome do projeto`.
+O CI (check "Título do PR") bloqueia o merge se o título estiver fora do padrão.
 
 ## Banco de dados
 
