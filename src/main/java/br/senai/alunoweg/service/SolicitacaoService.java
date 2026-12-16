@@ -106,4 +106,29 @@ public class SolicitacaoService {
                     "A descrição do motivo é obrigatória para este tipo de solicitação.");
         }
     }
+
+
+    @Transactional
+    public SolicitacaoResponseDTO cancelar(Long solicitacaoId, Long alunoId) {
+        Aluno aluno = alunoLogadoService.buscarAluno(alunoId);
+
+        Solicitacao solicitacao = solicitacaoRepository.findById(solicitacaoId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Solicitação não encontrada."));
+
+        if (!solicitacao.getAluno().getId().equals(aluno.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Você não tem permissão para cancelar esta solicitação.");
+        }
+
+        transicaoStatusService.transitar(
+                solicitacao,
+                StatusSolicitacao.CANCELADA,
+                null,
+                aluno
+        );
+
+        return solicitacaoMapper.toDTO(solicitacao);
+    }
+
 }

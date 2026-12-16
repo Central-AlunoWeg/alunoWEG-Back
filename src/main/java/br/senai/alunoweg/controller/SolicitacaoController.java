@@ -60,4 +60,13 @@ public class SolicitacaoController {
 
         return ResponseEntity.ok(transicaoStatusService.alterarStatus(id, dados, usuarioId));
     }
+
+
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<SolicitacaoResponseDTO> cancelar(
+            @PathVariable Long id,
+            @RequestHeader(value = "X-Aluno-Id", required = false) Long alunoId) {
+
+        return ResponseEntity.ok(solicitacaoService.cancelar(id, alunoId));
+    }
 }
